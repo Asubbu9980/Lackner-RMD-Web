@@ -12,6 +12,7 @@ import WorkspaceLayout from "./WorkspaceLayout";
 import PlannerLayout from "./PlannerLayout";
 import { BASE_ZOOM } from "../../hooks/useFontScale";
 import ClassicLayout from "./ClassicLayout";
+import DesmosLayout from "./DesmosLayout";
 
 // Run the real server math in-process instead of hitting the network
 vi.mock("../../services/api", () => ({
@@ -40,6 +41,7 @@ const renderAt = (path) =>
                 <Route index element={<WorkspaceLayout />} />
                 <Route path="planner" element={<PlannerLayout />} />
                 <Route path="classic" element={<ClassicLayout />} />
+                <Route path="desmos" element={<DesmosLayout />} />
               </Route>
             </Routes>
           </MemoryRouter>

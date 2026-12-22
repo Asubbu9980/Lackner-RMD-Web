@@ -32,6 +32,7 @@ import {
   History,
   AArrowDown,
   AArrowUp,
+  LineChart,
 } from "lucide-react";
 
 import useRmd from "../../hooks/useRmd";
@@ -58,6 +59,12 @@ const LAYOUTS = [
     description: "Guided, step-by-step walkthrough",
     icon: Compass,
   },
+  {
+    to: "/dashboard/desmos",
+    label: "Desmos Graphs",
+    description: "Official Desmos 2D & 3D graphing workspace",
+    icon: LineChart,
+  },
 ];
 
 // fill: equal-width segments across the row (phones/tablets, below the header)
@@ -73,7 +80,7 @@ export const LayoutTabs = ({ fill = false }) => (
       border
       border-[var(--border-color)]
       bg-[var(--hover-bg)]
-      ${fill ? "w-full sm:w-auto" : ""}
+      ${fill ? "w-full overflow-x-auto sm:w-auto" : ""}
     `}
   >
     {/* native title, not MUI Tooltip — Tooltip overwrites NavLink's className function */}
@@ -88,12 +95,16 @@ export const LayoutTabs = ({ fill = false }) => (
           min-h-[2.75rem]
           items-center
           justify-center
-          gap-2
+          gap-1.5
+          2xl:gap-2
+          whitespace-nowrap
           rounded-xl
-          px-2
-          sm:px-4
+          px-2.5
+          sm:px-3
+          2xl:px-4
           py-1.5
-          text-sm
+          text-xs
+          min-[440px]:text-sm
           font-semibold
           transition-[background-color,color,box-shadow]
           duration-200
@@ -107,8 +118,8 @@ export const LayoutTabs = ({ fill = false }) => (
           }
         `}
       >
-        {/* icons drop on phones so all three labels fit at a readable size */}
-        <Icon size={16} className={`shrink-0 ${fill ? "hidden min-[440px]:block" : ""}`} />
+        {/* icons drop on phones so all four labels fit at a readable size */}
+        <Icon size={16} className={`shrink-0 ${fill ? "hidden min-[520px]:block" : ""}`} />
         {label}
       </NavLink>
     ))}
