@@ -19,6 +19,7 @@ import Calculator from "./pages/Calculator";
 import WorkspaceLayout from "./pages/dashboard/WorkspaceLayout";
 import PlannerLayout from "./pages/dashboard/PlannerLayout";
 import ClassicLayout from "./pages/dashboard/ClassicLayout";
+import DesmosLayout from "./pages/dashboard/DesmosLayout";
 
 import { RenderModeProvider } from "./context/RenderModeContext";
 
@@ -56,7 +57,7 @@ const AppContent = () => {
               element={<LoginPage />}
             />  
 
-            {/* DASHBOARD — shared navbar, two layouts */}
+            {/* DASHBOARD — shared navbar, layouts */}
             <Route
               path="/dashboard"
               element={<Calculator />}
@@ -64,6 +65,7 @@ const AppContent = () => {
               <Route index element={<WorkspaceLayout />} />
               <Route path="planner" element={<PlannerLayout />} />
               <Route path="classic" element={<ClassicLayout />} />
+              <Route path="desmos" element={<DesmosLayout />} />
             </Route>
 
           </Routes>
